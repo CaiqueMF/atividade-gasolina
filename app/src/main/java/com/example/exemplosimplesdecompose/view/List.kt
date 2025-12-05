@@ -23,12 +23,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.exemplosimplesdecompose.data.Coordinates
 import com.example.exemplosimplesdecompose.data.GasStation
 import org.json.JSONObject
 import com.example.exemplosimplesdecompose.R
+import java.util.Locale
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,22 +61,53 @@ fun ListofGasStations(navController: NavHostController) {
                 ) {
                     Column(Modifier.padding(12.dp)) {
                         Text(item.name, style = MaterialTheme.typography.titleMedium)
-                        item.alcoolPrice?.let { Text("${stringResource(R.string.alcohol_label)} R$ %.2f".format(it)) }
-                        item.gasolinaPrice?.let { Text("${stringResource(R.string.gasoline_label)} R$ %.2f".format(it)) }
+                        item.alcoolPrice?.let { preco ->
+                            val text = "${stringResource(R.string.alcohol_label)} R$ %.2f".format(
+                                Locale.getDefault(), preco)
+                            Text(
+                                text = text,
+                                modifier = Modifier.semantics {
+                                    contentDescription = "${item.name} $text"
+                                }
+                            )
+                        }
+                        item.gasolinaPrice?.let { preco ->
+                            val text = "${stringResource(R.string.gasoline_label)} R$ %.2f".format(Locale.getDefault(), preco)
+                            Text(
+                                text = text,
+                                modifier = Modifier.semantics {
+                                    contentDescription = "${item.name} $text"
+                                }
+                            )
+                        }
 
-                        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                            Button(onClick = {
-                                val uri = Uri.parse("geo:${item.coord.lat},${item.coord.lgt}?q=${item.coord.lat},${item.coord.lgt}(${item.name})")
-                                val mapIntent = Intent(Intent.ACTION_VIEW, uri)
-                                mapIntent.setPackage("com.google.android.apps.maps")
-                                context.startActivity(mapIntent)
-                            }) {
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+
+                            Button(
+                                onClick = {
+                                    val uri = Uri.parse("geo:${item.coord.lat},${item.coord.lgt}?q=${item.coord.lat},${item.coord.lgt}(${item.name})")
+                                    val mapIntent = Intent(Intent.ACTION_VIEW, uri)
+                                    mapIntent.setPackage("com.google.android.apps.maps")
+                                    context.startActivity(mapIntent)
+                                },
+                                modifier = Modifier.semantics {
+                                    contentDescription = "Abrir localização do posto ${item.name} no mapa"
+                                }
+                            ) {
                                 Text(stringResource(R.string.see_on_map))
                             }
 
-                            Button(onClick = {
-                                navController.navigate("detalhesPosto/${item.name}")
-                            }) {
+                            Button(
+                                onClick = {
+                                    navController.navigate("detalhesPosto/${item.name}")
+                                },
+                                modifier = Modifier.semantics {
+                                    contentDescription = "Editar informações do posto ${item.name}"
+                                }
+                            ) {
                                 Text(stringResource(R.string.edit_station))
                             }
                         }

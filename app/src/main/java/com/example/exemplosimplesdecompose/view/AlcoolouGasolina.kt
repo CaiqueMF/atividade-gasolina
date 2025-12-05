@@ -23,6 +23,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -77,7 +78,19 @@ fun AlcoolGasolinaPreco(navController: NavHostController,check:Boolean) {
                 onValueChange = { alcool = it }, // Atualiza o estado
                 label = { Text(stringResource(R.string.price_alcool)) },
                 modifier = Modifier.fillMaxWidth(), // Preenche a largura disponível
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number) // Configuração do teclado
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+
+                    cursorColor = MaterialTheme.colorScheme.primary,
+
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.onSurface
+                )
             )
             // Campo de texto para preço da Gasolina
             OutlinedTextField(
@@ -85,7 +98,19 @@ fun AlcoolGasolinaPreco(navController: NavHostController,check:Boolean) {
                 onValueChange = { gasolina = it },
                 label = { Text(stringResource(R.string.price_gasoline)) },
                 modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+
+                    cursorColor = MaterialTheme.colorScheme.primary,
+
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.onSurface
+                )
             )
             // Campo de texto para preço da Gasolina
             OutlinedTextField(
@@ -93,7 +118,19 @@ fun AlcoolGasolinaPreco(navController: NavHostController,check:Boolean) {
                 onValueChange = { nomeDoPosto = it },
                 label = { Text(stringResource(R.string.station_name)) },
                 modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+
+                    cursorColor = MaterialTheme.colorScheme.primary,
+
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.onSurface
+                )
             )
 
             Row(modifier = Modifier
